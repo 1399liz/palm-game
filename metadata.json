@@ -1,0 +1,7 @@
+{
+  "name": "Look the Other Way",
+  "description": "A reflex game where you must look in a different direction than the hand points using head tracking.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

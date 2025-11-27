@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Look the Other Way</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- MediaPipe Dependencies -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    <style>
+      /* Custom Animations */
+      @keyframes popIn {
+        0% { transform: scale(0); opacity: 0; }
+        80% { transform: scale(1.1); opacity: 1; }
+        100% { transform: scale(1); opacity: 1; }
+      }
+      .animate-pop-in {
+        animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+      }
+
+      /* Dynamic Hand Thrust Animations */
+      @keyframes thrustUp {
+        0% { transform: translateY(50px) scale(0.5); opacity: 0; }
+        100% { transform: translateY(-150px) scale(1.5); opacity: 1; }
+      }
+      @keyframes thrustDown {
+        0% { transform: translateY(-50px) scale(0.5) rotate(180deg); opacity: 0; }
+        100% { transform: translateY(150px) scale(1.5) rotate(180deg); opacity: 1; }
+      }
+      @keyframes thrustLeft {
+        0% { transform: translateX(50px) scale(0.5) rotate(-90deg); opacity: 0; }
+        100% { transform: translateX(-150px) scale(1.5) rotate(-90deg); opacity: 1; }
+      }
+      @keyframes thrustRight {
+        0% { transform: translateX(-50px) scale(0.5) rotate(90deg); opacity: 0; }
+        100% { transform: translateX(150px) scale(1.5) rotate(90deg); opacity: 1; }
+      }
+
+      .animate-thrust-up { animation: thrustUp 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-thrust-down { animation: thrustDown 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-thrust-left { animation: thrustLeft 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+      .animate-thrust-right { animation: thrustRight 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+
+      /* Slap & Shake Effects */
+      @keyframes slap {
+        0% { transform: scale(3) rotate(20deg) translateX(200px); opacity: 0; }
+        15% { transform: scale(1) rotate(0deg) translateX(0); opacity: 1; }
+        25% { transform: scale(1) rotate(-10deg); }
+        100% { transform: scale(1.2) rotate(0deg); opacity: 0; }
+      }
+      .animate-slap {
+        animation: slap 0.6s ease-out forwards;
+        transform-origin: center center;
+      }
+
+      @keyframes shake {
+        0% { transform: translate(1px, 1px) rotate(0deg); }
+        10% { transform: translate(-1px, -2px) rotate(-1deg); }
+        20% { transform: translate(-3px, 0px) rotate(1deg); }
+        30% { transform: translate(3px, 2px) rotate(0deg); }
+        40% { transform: translate(1px, -1px) rotate(1deg); }
+        50% { transform: translate(-1px, 2px) rotate(-1deg); }
+        60% { transform: translate(-3px, 1px) rotate(0deg); }
+        70% { transform: translate(3px, 1px) rotate(-1deg); }
+        80% { transform: translate(-1px, -1px) rotate(1deg); }
+        90% { transform: translate(1px, 2px) rotate(0deg); }
+        100% { transform: translate(1px, -2px) rotate(-1deg); }
+      }
+      .animate-shake {
+        animation: shake 0.5s;
+        animation-iteration-count: 1;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react/": "https://aistudiocdn.com/react@^19.2.0/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-gray-900 text-white overflow-hidden">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
